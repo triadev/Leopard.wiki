@@ -1,4 +1,4 @@
-# Installing
+# Installation
 
 ## Composer
 > composer require triadev/laravel-elasticsearch-odm
