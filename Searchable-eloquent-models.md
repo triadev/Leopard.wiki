@@ -33,16 +33,17 @@ public function buildDocument() : array
 }
 ```
 
-## Elasticsearch
-Als Default-Index dient die globale ENV-Variable ```LEOPARD_INDEX```.
-Als Default-Type dient der Tabellen-Name des Eloquent-Models: ```$model->getTable()```
-
-### Individual index and type
+## Index
+Leopard nutzt als Index für Elasticsearch die globale ENV-Variable ```LEOPARD_INDEX```. Überschrieben werden kann der Default-Index über die Property-Variable:
 ```php
- /** @var string */
+/** @var string */
 public $documentIndex = 'INDEX';
+```
 
- /** @var string */
+## Type
+Leopard nutzt als Type für Elasticsearch den Tabellennamen des Eloquent-Models ```$model->getTable()```. Überschrieben werden kann der Default-Type über die Property-Variable:
+```php
+/** @var string */
 public $documentType = 'TYPE';
 ```
 
