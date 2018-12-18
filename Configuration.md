@@ -1,4 +1,4 @@
 | Key        | Env | Value           | Description | Default |
 |:-------------:|:-------------:|:-------------:|:-----:|:-----:|
-| index | TRIADEV_ELASTICSEARCH_ODM_INDEX | STRING | elasticsearch index | default_index |
-| type | TRIADEV_ELASTICSEARCH_ODM_TYPE | STRING | elasticsearch type | null |
+| index | LEOPARD_INDEX | STRING | elasticsearch index | default_index |
+| sync.chunkSize | LEOPARD_SYNC_CHUNK_SIZE | INTEGER | chunk size for sync | 1000 (max) |
