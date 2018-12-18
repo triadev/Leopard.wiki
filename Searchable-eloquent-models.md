@@ -12,6 +12,12 @@ class Example extends Model
 ```
 
 ## Speicherung von Daten
+Eloquent-Models werden automatisch mit Elasticsearch synchronisiert. (Create/Update) Sollte dieses für ein Model nicht gewünscht sein, kann diese Funktionalität mit der Property-Variable ```$syncDocument``` deaktiviert werden.
+```php
+/** @var bool */
+public $syncDocument = false;
+```
+
 Um individuell zu definieren, welche Daten aus dem Eloquent Model in Dokumenten abgelegt werden soll, stehen zwei Methoden zur Verfügung.
 
 >Default: Das komplett Array aus $model->toArray() wird in einem Dokument abgelegt.
