@@ -1,5 +1,5 @@
-Elasticsearch odm for laravel.
+Leopard is an elasticsearch odm (Object Document Mapper) for laravel eloquent.
 
 # Usage
-* [Installation](https://github.com/triadev/LaravelElasticsearchODM/wiki/Installation)
-* [Configuration](https://github.com/triadev/LaravelElasticsearchODM/wiki/Configuration)
+* [Installation](https://github.com/triadev/Leopard/wiki/Installation)
+* [Configuration](https://github.com/triadev/Leopard/wiki/Configuration)
