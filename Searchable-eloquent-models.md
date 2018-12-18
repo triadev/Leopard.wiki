@@ -24,6 +24,7 @@ Um individuell zu definieren, welche Daten aus dem Eloquent Model in Dokumenten 
 
 ### Property: $searchable
 ```php
+/** @var array */
 public $searchable = ['id', 'name', 'email'];
 ```
 
