@@ -35,6 +35,9 @@ Leopard::search()->termLevel(function (TermLevel $termLevel) {
 
 ## Match all
 ```php
+use Triadev\Leopard\Facade\Leopard;
+use Triadev\Leopard\Business\Dsl\Query\TermLevel;
+
 Leopard::search()->termLevel(function (TermLevel $termLevel) {
     $termLevel->matchAll();
 })->get()
@@ -68,5 +71,19 @@ use Triadev\Leopard\Model\Location;
 
 Leopard::search()->geo(function (Geo $geo) {
     $geo->filter()->geoDistance('FIELD','10km', new Location(1, 2));
+})->get()
+```
+
+## Joining
+```php
+use Triadev\Leopard\Facade\Leopard;
+use Triadev\Leopard\Business\Dsl\Query\Joining;
+
+Leopard::search()->joining(function (Joining $joining) {
+    $joining->nested('PATH', function (Search $search) {
+        $search->termLevel(function (TermLevel $termLevel) {
+            $termLevel->filter()->term('FIELD', 'VALUE')
+        });
+    });
 })->get()
 ```
