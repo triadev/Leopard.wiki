@@ -62,23 +62,52 @@ use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Geo;
 use Triadev\Leopard\Model\Location;
 
-Leopard::search()
-    ->geo()
-        ->filter()
-            ->geoDistance('FIELD','10km', new Location(1, 2))
-    ->get();
+Leopard::search()->geo()->filter()->geoDistance('FIELD','10km', new Location(1, 2))->get();
+```
+
+## Compound
+```php
+use Triadev\Leopard\Facade\Leopard;
+use Triadev\Leopard\Business\Dsl\Query\Compound;
+use Triadev\Leopard\Business\Dsl\FunctionScore;
+use Triadev\Leopard\Business\Dsl\Search;
+
+Leopard::search()->compound()->functionScore(
+    function (Search $search) {
+        $search->termLevel()->term('FIELD1', 'VALUE1');
+    },
+    function (FunctionScore $functionScore) {
+        $functionScore->simple([]);
+    }
+)->get();
 ```
 
 ## Joining
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Joining;
+use Triadev\Leopard\Business\Dsl\Search;
 
-Leopard::search()->joining(function (Joining $joining) {
-    $joining->nested('PATH', function (Search $search) {
-        $search->termLevel(function (TermLevel $termLevel) {
-            $termLevel->filter()->term('FIELD', 'VALUE')
-        });
-    });
-})->get()
+Leopard::search()->joining()->nested('PATH', function (Search $search) {
+   $search->termLevel()->filter()->term('FIELD', 'VALUE');
+})->get();
+```
+
+## Specialized
+```php
+use Triadev\Leopard\Facade\Leopard;
+use Triadev\Leopard\Business\Dsl\Query\Specialized;
+
+Leopard::search()->specialized()->moreLikeThis('LIKE')->toDsl();
+```
+
+## InnerHit
+```php
+use Triadev\Leopard\Facade\Leopard;
+use Triadev\Leopard\Business\Dsl\Query\InnerHit;
+use Triadev\Leopard\Business\Dsl\Search;
+
+Leopard::search()->nestedInnerHit('NAME', 'PATH', function (Search $search) {
+    $search->termLevel()->term('FIELD', 'VALUE');
+})->get();
 ```
