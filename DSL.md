@@ -20,16 +20,15 @@ $result->hits();
 Bei jeder Abfrage, die auf Bool basiert, kann der Bool-Status verändert werden.
 >Default bool state: must
 ```php
-Leopard::search()->termLevel(function (TermLevel $termLevel) {
-    $termLevel
-        ->must()
-            ->term('FIELD', 'VALUE')
-        ->mustNot()
-            ->term('FIELD', 'VALUE')
-        ->should()
-            ->term('FIELD', 'VALUE')
-        ->filter()
-            ->term('FIELD', 'VALUE');
+Leopard::search()->termLevel()
+    ->must()
+        ->term('FIELD', 'VALUE')
+    ->mustNot()
+        ->term('FIELD', 'VALUE')
+    ->should()
+        ->term('FIELD', 'VALUE')
+    ->filter()
+        ->term('FIELD', 'VALUE')
 })->get()
 ```
 
@@ -38,9 +37,7 @@ Leopard::search()->termLevel(function (TermLevel $termLevel) {
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\TermLevel;
 
-Leopard::search()->termLevel(function (TermLevel $termLevel) {
-    $termLevel->matchAll();
-})->get()
+Leopard::search()->termLevel()->matchAll()->get();
 ```
 
 ## TermLevel
@@ -48,9 +45,7 @@ Leopard::search()->termLevel(function (TermLevel $termLevel) {
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\TermLevel;
 
-Leopard::search()->termLevel(function (TermLevel $termLevel) {
-    $termLevel->filter()->term('FIELD', 'VALUE');
-})->get()
+Leopard::search()->termLevel()->filter()->term('FIELD', 'VALUE')->get();
 ```
 
 ## Fulltext
