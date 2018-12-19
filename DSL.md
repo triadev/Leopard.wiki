@@ -171,3 +171,31 @@ Leopard::search()->nestedInnerHit('NAME', 'PATH', function (Search $search) {
     $search->termLevel()->term('FIELD', 'VALUE');
 })->get();
 ```
+
+## Aggregation
+> Bucketing, Metric, Pipeline
+```php
+use Triadev\Leopard\Facade\Leopard;
+use Triadev\Leopard\Business\Dsl\Aggregation;
+use Triadev\Leopard\Business\Dsl\Aggregation\Metric;
+use Triadev\Leopard\Business\Dsl\Aggregation\Bucketing;
+use Triadev\Leopard\Business\Dsl\Aggregation\Pipelie;
+
+Leopard::search()->aggregation(function (Aggregation $aggregation) {
+    $aggregation->metric(function (Aggregation\Metric $metric) {
+        ...
+    });
+})->get();
+
+Leopard::search()->aggregation(function (Aggregation $aggregation) {
+    $aggregation->bucketing(function (Aggregation\Bucketing $metric) {
+        ...
+    });
+})->get();
+
+Leopard::search()->aggregation(function (Aggregation $aggregation) {
+    $aggregation->pipeline(function (Aggregation\Pipeline $metric) {
+        ...
+    });
+})->get();
+```
