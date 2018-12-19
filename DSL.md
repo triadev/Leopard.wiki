@@ -62,9 +62,11 @@ use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Geo;
 use Triadev\Leopard\Model\Location;
 
-Leopard::search()->geo(function (Geo $geo) {
-    $geo->filter()->geoDistance('FIELD','10km', new Location(1, 2));
-})->get()
+Leopard::search()
+    ->geo()
+        ->filter()
+            ->geoDistance('FIELD','10km', new Location(1, 2))
+    ->get();
 ```
 
 ## Joining
