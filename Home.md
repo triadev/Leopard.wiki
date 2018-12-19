@@ -4,3 +4,4 @@ Leopard is an elasticsearch odm (Object Document Mapper) for laravel eloquent.
 * [Installation](https://github.com/triadev/Leopard/wiki/Installation)
 * [Configuration](https://github.com/triadev/Leopard/wiki/Configuration)
 * [Searchable eloquent models](https://github.com/triadev/Leopard/wiki/Searchable-eloquent-models)
+* [DSL](https://github.com/triadev/Leopard/wiki/DSL)
