@@ -94,6 +94,7 @@ Leopard::search()->termLevel()->matchAll()->get();
 ```
 
 ## TermLevel
+>matchAll, exists, fuzzy, ids, prefix, range, regexp, term, terms, type, wildcard
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\TermLevel;
@@ -102,6 +103,7 @@ Leopard::search()->termLevel()->filter()->term('FIELD', 'VALUE')->get();
 ```
 
 ## Fulltext
+>match, matchPhrase, matchPhrasePrefix, multiMatch, queryString, simpleQueryString, commonTerms
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Fulltext;
@@ -110,6 +112,7 @@ Leopard::search()->fulltext()->must()->match('FIELD', 'QUERY')->get();
 ```
 
 ## Geo
+>geoBoundingBox, geoDistance, geoPolygon, geoShape
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Geo;
@@ -119,6 +122,7 @@ Leopard::search()->geo()->filter()->geoDistance('FIELD','10km', new Location(1, 
 ```
 
 ## Compound
+>functionScore, constantScore, boosting, disMax
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Compound;
@@ -136,6 +140,7 @@ Leopard::search()->compound()->functionScore(
 ```
 
 ## Joining
+>nested, hasChild, hasParent
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Joining;
@@ -147,6 +152,7 @@ Leopard::search()->joining()->nested('PATH', function (Search $search) {
 ```
 
 ## Specialized
+>moreLikeThis
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Specialized;
@@ -155,6 +161,7 @@ Leopard::search()->specialized()->moreLikeThis('LIKE')->toDsl();
 ```
 
 ## InnerHit
+>nestedInnerHit, parentInnerHit
 ```php
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\InnerHit;
