@@ -85,14 +85,6 @@ Leopard::search()
 ]
 ```
 
-## Match all
-```php
-use Triadev\Leopard\Facade\Leopard;
-use Triadev\Leopard\Business\Dsl\Query\TermLevel;
-
-Leopard::search()->termLevel()->matchAll()->get();
-```
-
 ## TermLevel
 >matchAll, exists, fuzzy, ids, prefix, range, regexp, term, terms, type, wildcard
 ```php
@@ -172,6 +164,17 @@ Leopard::search()->nestedInnerHit('NAME', 'PATH', function (Search $search) {
 })->get();
 ```
 
+### Individual index and type
+To set an individual index or type per query you have two overwrite methods.
+```php
+Leopard::search()
+    ->overwriteIndex('INDEX')
+    ->overwriteType('TYPE')
+    ->termLevel()
+        ->matchAll()
+    ->get();
+```
+
 ## Aggregation
 > Bucketing, Metric, Pipeline
 ```php
@@ -198,4 +201,12 @@ Leopard::search()->aggregation(function (Aggregation $aggregation) {
         ...
     });
 })->get();
+```
+
+## Suggestions
+>term, phrase, completion
+```php
+use Triadev\Leopard\Facade\Leopard;
+
+Leopard::suggest()->term('NAME', 'TEXT', 'FIELD')->get();
 ```
