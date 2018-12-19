@@ -53,9 +53,7 @@ Leopard::search()->termLevel()->filter()->term('FIELD', 'VALUE')->get();
 use Triadev\Leopard\Facade\Leopard;
 use Triadev\Leopard\Business\Dsl\Query\Fulltext;
 
-Leopard::search()->fulltext(function (Fulltext $fulltext) {
-    $fulltext->must()->match('FIELD', 'QUERY');
-})->get()
+Leopard::search()->fulltext()->must()->match('FIELD', 'QUERY')->get();
 ```
 
 ## Geo
