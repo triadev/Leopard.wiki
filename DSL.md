@@ -32,6 +32,59 @@ Leopard::search()->termLevel()
 })->get()
 ```
 
+### Nested bool query
+Eine verschachtelte Query wird über ```bool(\Closure $closure)``` realisiert.
+```php
+use Triadev\Leopard\Facade\Leopard;
+use Triadev\Leopard\Business\Dsl\Query\TermLevel;
+use Triadev\Leopard\Business\Dsl\Search;
+
+Leopard::search()
+    ->termLevel()
+        ->term('FIELD', 'VALUE')
+        ->bool(function (Search $search) {
+            $search->termLevel()
+                ->term('FIELD', 'VALUE')
+                ->bool(function (Search $search) {
+                    $search->fulltext()
+                        ->match('FIELD1', 'QUERY1')
+                        ->matchPhrase('FIELD2', 'QUERY2');
+                });
+            })
+        ->prefix('FIELD', 'VALUE')
+    ->get();
+
+--------------------------------------------------
+[
+    "query" => [
+        "bool" => [
+            "must" => [
+                [
+                    "term" => [
+                        "FIELD" => "VALUE"
+                    ]
+                ],
+                [
+                    "bool" => [
+                        "must" => [
+                            [...],
+                            [...]
+                        ]
+                    ]
+                ],
+                [
+                    "prefix" => [
+                        "FIELD" => [
+                            "value" => "VALUE"
+                        ]
+                    ]
+                ]
+            ]
+        ]
+    ]
+]
+```
+
 ## Match all
 ```php
 use Triadev\Leopard\Facade\Leopard;
