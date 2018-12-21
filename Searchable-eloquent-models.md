@@ -54,3 +54,40 @@ Leopard nutzt als Type für Elasticsearch den Tabellennamen des Eloquent-Models 
 public $documentType = 'TYPE';
 ```
 
+## Sync relationships (foreign key)
+Es kann die Situation entstehen, dass das suchbare Dokument (Elasticsearch) des Eltern-Datensatzes aktualisiert werden muss, sobald der Kind-Datensatz aktualisiert wurde. Dies kann mithilfe einer ```SyncRelationship``` getriggert werden.
+
+Um ```SyncRelationships``` zu registrieren, muss die Funktion ```buildSyncRelationships()``` im suchbaren Eloquent-Model hinterlegt werden. Nach jedem schreiben (```save()```) eines Datensatzes wird geprüft, ob es eine oder mehrere ```SyncRelationships``` gibt, die aktualisiert werden müssen.
+
+```php
+/**
+ * Build sync relationships
+ *
+ * @return SyncRelationship[]
+ */
+public function buildSyncRelationships() : array
+{
+    return [
+        SyncRelationship::create(TestModel::class)
+            ->foreignKey('test_id')
+            ->ownerKey('id')
+    ];
+}
+```
+
+Eine ```SyncRelationship``` spiegelt die ```BelongsTo```-Relationship.
+
+```php
+use Triadev\Leopard\Model\SyncRelationship;
+
+$syncRelationship = SyncRelationship::create(CLASS);
+
+// foreignKey: string => (default) foreign key from CLASS
+$syncRelationship->foreignKey(STRING);
+
+// ownerKey: string|null => (default) null
+$syncRelationship->ownerKey(STRING);
+
+// relation: string|null => (default) null
+$syncRelationship->relation(STRING);
+```
