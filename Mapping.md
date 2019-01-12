@@ -7,12 +7,11 @@ Als Basis für Mapping-Files wird die stub-Datei ```default.stub``` genutzt. "De
 ## DSL for mappings
 Leopard nutzt als Basis das Package [laravel-elasticsearch-mapping](https://github.com/triadev/laravel-elasticsearch-mapping). Details zur DSL findest du unter [Usage](https://github.com/triadev/laravel-elasticsearch-mapping?#usage) in der [Readme](https://github.com/triadev/laravel-elasticsearch-mapping) des Package.
 
-Zum erstellen eines Mappings wird eine DSL bereitgestellt.
-
+### Example
 ```php
-use Triadev\Leopard\Business\Mapping\Blueprint;
 use Triadev\Leopard\Business\Mapping\Mapping;
-use Triadev\Leopard\Facade\Leopard;
+use Triadev\Es\Mapping\Facade\ElasticMapping;
+use Triadev\Es\Mapping\Mapping\Blueprint;
 
 class DefaultClass extends Mapping
 {
@@ -23,7 +22,7 @@ class DefaultClass extends Mapping
     
     public function map()
     {
-        Leopard::map(function (Blueprint $blueprint) {
+        ElasticMapping::map(function (Blueprint $blueprint) {
             // fluent syntax
             $blueprint->keyword('EXAMPLE')->boost(5);
 
@@ -40,7 +39,7 @@ class DefaultClass extends Mapping
                     'refresh_interval' => '30s'
                 ]
             ]);
-        }, $this->getDocumentIndex(), $this->getDocumentType(), true);
+        }, $this->getDocumentIndex(), $this->getDocumentType());
     }
 }
 ```
