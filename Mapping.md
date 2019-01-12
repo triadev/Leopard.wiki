@@ -5,6 +5,8 @@ Als Basis für Mapping-Files wird die stub-Datei ```default.stub``` genutzt. "De
 >php artisan triadev:mapping:make {mapping} {--model=}
 
 ## DSL for mappings
+Leopard nutzt als Basis das Package [laravel-elasticsearch-mapping](https://github.com/triadev/laravel-elasticsearch-mapping). Details zur DSL findest du unter [Usage](https://github.com/triadev/laravel-elasticsearch-mapping?#usage) in der [Readme](https://github.com/triadev/laravel-elasticsearch-mapping) des Package.
+
 Zum erstellen eines Mappings wird eine DSL bereitgestellt.
 
 ```php
