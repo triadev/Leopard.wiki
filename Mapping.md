@@ -1,7 +1,7 @@
 Zu jedem Eloquent Model muss ein entsprechendes Mapping in Elasticsearch bestehen, welches definiert, wie die zu speichernden Daten suchbar sind.
 
 ## Generate mapping file
-Als Basis für Mapping-Files wird die stub-Datei ```default.stub``` genutzt. "DefaultClass" und "DefaultModel" werden durch die entsprechenden Parameter des Commands ersetzt.
+Als Basis für Mapping-Files wird die stub-Datei ```default.stub``` genutzt. *DefaultClass* und *DefaultModel* werden durch die entsprechenden Parameter des Commands ersetzt.
 >php artisan triadev:mapping:make {mapping} {--model=}
 
 ## DSL for mappings
